@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoVentas Colombia</title>
+  <meta name="description" content="MotoVentas Colombia - Compra motos nuevas Bajaj, Yamaha, Honda, AKT y más. Financiación, garantía y envío gratis en todo el país.">
+  <meta name="keywords" content="motos, motocicletas Colombia, Bajaj, Yamaha, Honda, AKT, financiación motos">
+  <meta name="author" content="MotoVentas">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MotoVentas Colombia</h1>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="productos">Motos Destacadas</h2>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <select id="brandFilter">
+        <option value="all">Todas las marcas</option>
+        <option value="Bajaj">Bajaj</option>
+        <option value="Yamaha">Yamaha</option>
+        <option value="Honda">Honda</option>
+        <option value="AKT">AKT</option>
+      </select>
+
+      <select id="priceFilter">
+        <option value="all">Todos los precios</option>
+        <option value="low">Menos de $6.000.000</option>
+        <option value="mid">Entre $6M y $9M</option>
+        <option value="high">Más de $9.000.000</option>
+      </select>
+    </div>
+
+    <!-- Lista de productos -->
+    <div class="products" id="productList"></div>
+  </main>
+
+  <footer id="contacto">
+    <p>&copy; 2025 MotoVentas Colombia - Todos los derechos reservados.</p>
+    <p>
+      <a href="#">Política de Privacidad</a> | 
+      <a href="#">Términos y Condiciones</a>
+    </p>
+  </footer>
+
+  <!-- Botón WhatsApp -->
+  <a href="https://wa.me/573001112233" class="whatsapp-btn" target="_blank" aria-label="Chatea con nosotros por WhatsApp">💬</a>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

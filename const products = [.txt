@@ -1,0 +1,53 @@
+const products = [
+  { id: 1, brand: "Bajaj", model: "Pulsar NS 160", price: 8500000, image: "https://via.placeholder.com/300x180?text=Bajaj+Pulsar", imageAlt: "Moto Bajaj Pulsar NS 160" },
+  { id: 2, brand: "Yamaha", model: "FZ 2.0", price: 9500000, image: "https://via.placeholder.com/300x180?text=Yamaha+FZ", imageAlt: "Moto Yamaha FZ 2.0" },
+  { id: 3, brand: "Honda", model: "CB 125F", price: 6800000, image: "https://via.placeholder.com/300x180?text=Honda+CB125F", imageAlt: "Moto Honda CB 125F" },
+  { id: 4, brand: "AKT", model: "NKD 125", price: 5200000, image: "https://via.placeholder.com/300x180?text=AKT+NKD", imageAlt: "Moto AKT NKD 125" }
+];
+
+const productList = document.getElementById("productList");
+const brandFilter = document.getElementById("brandFilter");
+const priceFilter = document.getElementById("priceFilter");
+
+function renderProducts(list) {
+  productList.innerHTML = "";
+  list.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-image">
+        <img src="${product.image}" alt="${product.imageAlt}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>${product.brand} ${product.model}</h3>
+        <p><strong>Precio:</strong> $${product.price.toLocaleString("es-CO")}</p>
+        <button class="btn-primary" aria-label="Comprar ${product.model}">Comprar Ahora</button>
+      </div>
+    `;
+    productList.appendChild(card);
+  });
+}
+
+function filterProducts() {
+  let filtered = products;
+  const brand = brandFilter.value;
+  const price = priceFilter.value;
+
+  if (brand !== "all") {
+    filtered = filtered.filter(p => p.brand === brand);
+  }
+
+  if (price !== "all") {
+    if (price === "low") filtered = filtered.filter(p => p.price < 6000000);
+    if (price === "mid") filtered = filtered.filter(p => p.price >= 6000000 && p.price <= 9000000);
+    if (price === "high") filtered = filtered.filter(p => p.price > 9000000);
+  }
+
+  renderProducts(filtered);
+}
+
+brandFilter.addEventListener("change", filterProducts);
+priceFilter.addEventListener("change", filterProducts);
+
+// Inicializar
+renderProducts(products);
